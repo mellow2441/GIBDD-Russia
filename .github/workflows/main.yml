@@ -1,0 +1,23 @@
+
+name: GIBDD Russia Android Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Check Unity project
+        run: |
+          test -d Assets
+          test -d Packages
+          test -d ProjectSettings
+          echo "Unity project structure found"
